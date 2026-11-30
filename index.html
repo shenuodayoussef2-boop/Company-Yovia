@@ -75,17 +75,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 </section>
 
 <section id="plans">
-<h2>الباقات والأسعار</h2><p class="sub">ابدأ مجانًا، وارفع باقتك وقت ما تحتاج. الأسعار بالجنيه المصري شهريًا.</p>
+<h2>الباقات والأسعار</h2><p class="sub">ابدأ مجانًا، وارفع باقتك وقت ما تحتاج. الأسعار بالجنيه المصري، شهري أو سنوي.</p>
 <div class="grid" id="planGrid"></div>
 </section>
 
 <section id="how">
-<h2>إزاي تشترك؟</h2><p class="sub">التفعيل بكود بعد التحويل.</p>
+<h2>إزاي تشترك؟</h2><p class="sub">حوّل على المحفظة، اكتب رقمك في يوفيا، وباقتك تتفعل بعد الموافقة.</p>
 <div class="steps">
 <div>اختار الباقة اللي عايزها وحوّل المبلغ على محفظة يوفيا: <b id="wallet"></b></div>
-<div>ابعتلنا صورة التحويل على واتساب أو تيليجرام (روابط الدعم تحت).</div>
-<div>هيوصلك كود تفعيل خاص بيك.</div>
-<div>افتح يوفيا، ادخل على "الاشتراكات والباقات"، اكتب الكود وفعّل. الباقة بتشتغل فورًا.</div>
+<div>افتح يوفيا، ادخل على "الاشتراكات والباقات"، واكتب رقم محفظتك اللي حولت منها.</div>
+<div>بعد ما نراجع التحويل ونوافق، باقتك بتتفعل على حسابك.</div>
 </div>
 </section>
 
@@ -95,15 +94,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 <div>سجّل دخول بحسابك في يوفيا.</div>
 <div>افتح القايمة الجانبية واضغط "الاشتراكات والباقات".</div>
 <div>هتلاقي اسم باقتك الحالية وعدد الأيام المتبقية وتاريخ الانتهاء.</div>
-<div>لما تخلص، ارجع لنفس الصفحة وجدد بكود جديد. لو الباقة انتهت، حسابك بيرجع للباقة المجانية وبياناتك بتفضل زي ما هي.</div>
+<div>لما تخلص، حوّل واكتب رقم محفظتك في نفس الصفحة عشان نجددها لك. لو الباقة انتهت، حسابك بيرجع للباقة المجانية وبياناتك بتفضل زي ما هي.</div>
 </div>
 </section>
 
 <section id="faq">
 <h2>أسئلة شائعة</h2><p class="sub">&nbsp;</p>
 <details><summary>هل يوفيا مجانية؟</summary><p>أيوه، فيه باقة مجانية برسائل يومية محدودة. الباقات المدفوعة بتزود الحد اليومي.</p></details>
-<details><summary>الدفع بيتم إزاي؟</summary><p>تحويل على محفظة كاش، وبعدها بنفعّل باقتك بكود. مفيش خصم تلقائي من أي كارت.</p></details>
-<details><summary>الباقة اتفعلت قبل ما أدفع؟</summary><p>لا. الباقة بتتفعل بس بعد الدفع وبكود مخصوص.</p></details>
+<details><summary>الدفع بيتم إزاي؟</summary><p>تحويل على محفظة كاش، وبعدها بتكتب رقم محفظتك في يوفيا وباقتك بتتفعل بعد الموافقة. مفيش خصم تلقائي من أي كارت.</p></details>
+<details><summary>الباقة اتفعلت قبل ما أدفع؟</summary><p>لا. الباقة بتتفعل بس بعد الدفع.</p></details>
 <details><summary>الرسائل اليومية بتتجدد إمتى؟</summary><p>كل يوم تلقائيًا.</p></details>
 <details><summary>لقيت مشكلة أو عندي اقتراح؟</summary><p>كلمنا من قسم الدعم تحت.</p></details>
 </section>
@@ -124,14 +123,15 @@ const CONFIG={
   whatsapp:"",   // رقم واتساب بالصيغة الدولية بدون +، مثال 201001234567
   telegram:"",   // اسم المستخدم بدون @
   facebook:"",   // رابط صفحة فيسبوك
-  email:"novaaicompany3@gmail.com",
+  email:"yoviaaicompany3@gmail.com",
   plans:[
     {name:"FREE",ar:"مجانية",price:0,feats:["20 رسالة يوميًا","المحادثة والأدوات الأساسية"]},
-    {name:"GO",ar:"جو",price:29,feats:["50 رسالة يوميًا","كل الأدوات"]},
-    {name:"PRO",ar:"برو",price:59,hot:true,feats:["150 رسالة يوميًا","كل الأدوات","أولوية في الاستخدام"]},
-    {name:"ULTRA",ar:"ألترا",price:99,feats:["رسائل بلا حد يومي","كل الأدوات"]}
+    {name:"GO",ar:"جو",price:29,yearly:"300",feats:["50 رسالة يوميًا","كل الأدوات"]},
+    {name:"PRO",ar:"برو",price:59,yearly:"600",hot:true,feats:["150 رسالة يوميًا","كل الأدوات","أولوية في الاستخدام"]},
+    {name:"ULTRA",ar:"ألترا",price:100,yearly:"1000",yearlyNote:"غير محدود",feats:["400 رسالة يوميًا (الشهري)","كل الأدوات"]}
   ]
 };
+/* yearly: السعر السنوي بالجنيه. سيبه فاضي لو مش عايز تعرضه */
 /* ======================= */
 document.querySelectorAll("[data-app]").forEach(a=>a.href=CONFIG.appUrl);
 document.getElementById("wallet").textContent=CONFIG.wallet;
@@ -139,7 +139,7 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 document.getElementById("planGrid").innerHTML=CONFIG.plans.map(p=>
  `<div class="card plan${p.hot?" hot":""}">${p.hot?'<span class="tag">الأشهر</span>':""}<h3>${p.name} · ${p.ar}</h3>
  <div class="price">${p.price===0?"مجانًا":p.price+' <small>جنيه / شهر</small>'}</div>
- <ul>${p.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
+ <ul>${p.feats.map(f=>`<li>${f}</li>`).join("")}${p.yearly?`<li>سنويًا: ${p.yearly} جنيه${p.yearlyNote?"، "+p.yearlyNote:""}</li>`:""}</ul>
  <a class="btn${p.price===0?" o":""}" href="${CONFIG.appUrl}">${p.price===0?"ابدأ":"اشترك"}</a></div>`).join("");
 const c=[];
 if(CONFIG.whatsapp)c.push(`<a class="btn" href="https://wa.me/${CONFIG.whatsapp}">واتساب</a>`);
