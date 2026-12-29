@@ -154,9 +154,21 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function initials(n){return esc(String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join(""));}
 function fmtDate(iso){try{return new Date(iso).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});}catch(e){return iso||"";}}
 
+const API_BASE="https://yovia-ai-one-cyan.vercel.app/api/health?company=";
+const TOKEN_KEY="cy_admin_token";
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||"";}catch(e){return "";}}
+function setToken(t){try{if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY);}catch(e){}}
+function routeFor(path){
+  const map={"/api/content":"content","/api/contact":"contact","/api/admin/me":"me","/api/admin/login":"login","/api/admin/data":"data","/api/admin/employee":"employee","/api/admin/project":"project","/api/admin/message":"message"};
+  return map[path]?API_BASE+map[path]:path;
+}
 async function api(path,opts){
-  const r=await fetch(path,Object.assign({credentials:"same-origin",headers:{"Content-Type":"application/json"}},opts||{}));
+  const headers={"Content-Type":"application/json"};
+  const t=getToken();
+  if(t)headers.Authorization="Bearer "+t;
+  const r=await fetch(routeFor(path),Object.assign({headers},opts||{}));
   let j={};try{j=await r.json();}catch(e){}
+  if(r.status===401)setToken("");
   if(!r.ok)throw new Error(j.error||("خطأ "+r.status));
   return j;
 }
@@ -183,7 +195,7 @@ function resizeImage(file,maxSide,quality){
 
 /* ---------- login ---------- */
 async function checkSession(){
-  try{await api("/api/admin/me");showApp();}catch(e){showLogin();}
+  try{await api("/api/admin/me");showApp();}catch(e){setToken("");showLogin();}
 }
 function showLogin(){$("loginView").hidden=false;$("appView").hidden=true;}
 function showApp(){$("loginView").hidden=true;$("appView").hidden=false;loadData();}
@@ -192,14 +204,14 @@ $("loginForm").addEventListener("submit",async ev=>{
   ev.preventDefault();
   const btn=$("loginBtn");btn.disabled=true;
   try{
-    await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("pw").value})});
+    const j=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("pw").value})});
+    setToken(j.token||"");
     $("pw").value="";out("loginOut","",true);showApp();
   }catch(e){out("loginOut",e.message,false);}
   finally{btn.disabled=false;}
 });
 $("logoutBtn").addEventListener("click",async()=>{
-  try{await api("/api/admin/logout",{method:"POST"});}catch(e){}
-  showLogin();
+  setToken("");showLogin();
 });
 
 /* ---------- tabs ---------- */
@@ -215,7 +227,7 @@ async function loadData(){
     data={employees:j.employees||[],projects:j.projects||[],messages:j.messages||[]};
     renderEmployees();renderProjects();renderMessages();
   }catch(e){
-    if(/دخول/.test(e.message))showLogin();
+    if(/دخول/.test(e.message)){setToken("");showLogin();}
   }
 }
 

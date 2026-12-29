@@ -111,6 +111,8 @@ function tokenOk(token) {
 }
 
 function authed(req) {
+  const bearer = /^Bearer\s+(.+)$/i.exec(req.headers.authorization || '');
+  if (bearer && tokenOk(bearer[1].trim())) return true;
   const raw = req.headers.cookie || '';
   const m = raw.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]+)'));
   if (!m) return false;
@@ -238,7 +240,7 @@ async function handleLogin(req, res) {
     await new Promise((r) => setTimeout(r, 400));
     return json(res, 401, { ok: false, error: 'الباسورد غلط' });
   }
-  return json(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader(req, issueToken(), 7 * 24 * 60 * 60) });
+  return json(res, 200, { ok: true, token: issueToken() }, { 'Set-Cookie': cookieHeader(req, issueToken(), 7 * 24 * 60 * 60) });
 }
 
 function handleLogout(req, res) {
