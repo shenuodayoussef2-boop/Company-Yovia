@@ -17,6 +17,15 @@
   ],
   "projects": [
     {
+      "id": "00e06e17-9031-4b86-86f7-1ff5261007c5",
+      "at": "2026-12-30T00:49:08.993Z",
+      "title": "مشروع اختبار",
+      "client": "عميل تجريبي",
+      "description": "مشروع تجريبي للتأكد إن الإضافة بتظهر على الموقع.",
+      "link": "https://company-yovia.vercel.app",
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    },
+    {
       "id": "1fae4c7e-5f81-4861-bcae-4dfe278d16c2",
       "at": "2026-12-29T01:49:40.444Z",
       "title": "يوفيا AI — مساعد ذكي بالعربي",
