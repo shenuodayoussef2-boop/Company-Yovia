@@ -1,6 +1,13 @@
 {
   "employees": [
     {
+      "id": "9ff74ecb-0405-45fa-ae45-36cde60a9b73",
+      "at": "2026-12-30T00:49:07.933Z",
+      "name": "اختبار موظف",
+      "role": "تجربة لوحة الإدارة",
+      "photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    },
+    {
       "id": "b1f90afd-cd6e-40e6-860f-ff7abc7557f9",
       "at": "2026-12-29T01:49:39.166Z",
       "name": "يوسف شنودة",
